@@ -13,7 +13,7 @@ const wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms)
 const SCREENS = [
   'start', 'home', 'picker', 'play', 'letters', 'trace', 'names', 'nameplay',
   'puzzles', 'puzzlelevel', 'puzzle', 'vormen', 'spiegel', 'nateken',
-  'tangram', 'waar', 'doolhof', 'doolhoflevel', 'verschillen', 'robotlevel', 'robot', 'memory', 'memorylevel', 'memoryplay', 'weg', 'simon', 'rij', 'cups', 'veranderd', 'tekenmenu', 'kleurkies', 'teken', 'klinkers', 'lijnlevel', 'lijn', 'geld', 'geldlevel', 'geldplay', 'program', 'tijd', 'tijdlevel', 'tijdplay', 'topo', 'topolevel', 'topopuzzel', 'topoplay', 'topowaar', 'topodrop', 'planetenlevel', 'planeten', 'torenkaarten', 'torenlevel', 'toren'
+  'tangram', 'waar', 'doolhof', 'doolhoflevel', 'verschillen', 'robotlevel', 'robot', 'memory', 'memorylevel', 'memoryplay', 'weg', 'simon', 'rij', 'cups', 'veranderd', 'tekenmenu', 'kleurkies', 'teken', 'klinkers', 'lijnlevel', 'lijn', 'geld', 'geldlevel', 'geldplay', 'program', 'tijd', 'tijdlevel', 'tijdplay', 'topo', 'topolevel', 'topopuzzel', 'topoplay', 'topowaar', 'topodrop', 'planetenlevel', 'planeten', 'torenkaarten', 'torenlevel', 'toren', 'challenge', 'challengebeloning'
 ];
 
 async function visibleScreen(page) {
@@ -1416,6 +1416,181 @@ async function waitSpiegelNext(page) {
     await expectScreen(page, 'memory', 'auto after veranderd reward');
     if (await rewardVisible(page)) throw new Error('reward still visible after veranderd auto-return');
     ok('Ronde van 5 (Wat is er veranderd?): na beloning automatisch naar Geheugen-menu');
+
+
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await expectScreen(page, 'challenge', 'challenge picker');
+    var names = await page.evaluate(function () {
+      var b = document.querySelectorAll('.challenge-kid-btn');
+      var i, out = [];
+      for (i = 0; i < b.length; i++) out.push((b[i].textContent || '').replace(/\s+/g, ' ').trim());
+      return out;
+    });
+    if (names.length !== 3) throw new Error('expected 3 name buttons, got ' + names.join(' | '));
+    if (names[0].indexOf('Mirthe') === -1 || names[0].indexOf('3') === -1) throw new Error('Mirthe 3 missing: ' + names.join(' | '));
+    if (names[1].indexOf('Jasper') === -1 || names[1].indexOf('5') === -1) throw new Error('Jasper 5 missing: ' + names.join(' | '));
+    if (names[2].indexOf('Laurens') === -1 || names[2].indexOf('7') === -1) throw new Error('Laurens 7 missing: ' + names.join(' | '));
+    await tap(page, '#btn-challenge-back');
+    await expectScreen(page, 'start', 'challenge picker back');
+    await tap(page, '#btn-goto-challenge');
+    await tap(page, '#btn-challenge-home');
+    await expectScreen(page, 'start', 'challenge picker home');
+    ok('Challenge-kiezer toont 3 namen; terug/home → start');
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await tap(page, '#btn-challenge-mirthe');
+    await page.waitForFunction(function () {
+      var api = window.__challengeTest;
+      var st = api && api.getState();
+      return !!(st && st.on && st.phase === 'play' && st.currentId);
+    }, { timeout: 8000 });
+    var playInfo = await page.evaluate(function () {
+      var hud = document.getElementById('challenge-hud');
+      var time = document.getElementById('challenge-hud-time');
+      var st = window.__challengeTest.getState();
+      var i, screens = document.querySelectorAll('[id^="screen-"]'), vis = [];
+      for (i = 0; i < screens.length; i++) {
+        if (screens[i].className.indexOf('is-hidden') === -1) vis.push(screens[i].id);
+      }
+      return {
+        hudHidden: !hud || hud.className.indexOf('is-hidden') !== -1,
+        time: time ? time.textContent : '',
+        kid: st.kid && st.kid.name,
+        game: st.currentId,
+        vis: vis
+      };
+    });
+    if (playInfo.hudHidden) throw new Error('timer hidden mid-game ' + JSON.stringify(playInfo));
+    if (!/^\d+:\d\d$/.test(playInfo.time) || playInfo.time === '0:00') throw new Error('bad timer ' + JSON.stringify(playInfo));
+    if (playInfo.kid !== 'Mirthe') throw new Error('player not Mirthe ' + JSON.stringify(playInfo));
+    if (playInfo.vis.indexOf('screen-start') !== -1 || playInfo.vis.indexOf('screen-challenge') !== -1) {
+      throw new Error('still on menu ' + JSON.stringify(playInfo));
+    }
+    await page.evaluate(function () {
+      var homes = document.querySelectorAll('[data-act="home"]');
+      var i, el, scr, found = false;
+      for (i = 0; i < homes.length; i++) {
+        el = homes[i];
+        scr = el;
+        while (scr && scr !== document.body) {
+          if (scr.id && scr.id.indexOf('screen-') === 0) {
+            if (scr.className.indexOf('is-hidden') === -1) {
+              el.click();
+              found = true;
+            }
+            break;
+          }
+          scr = scr.parentNode;
+        }
+        if (found) break;
+      }
+      if (!found) throw new Error('no visible home button');
+    });
+    await expectScreen(page, 'start', 'challenge play home');
+    var hudGone = await page.evaluate(function () {
+      var hud = document.getElementById('challenge-hud');
+      var st = window.__challengeTest.getState();
+      return !!(!st.on && hud && hud.className.indexOf('is-hidden') !== -1);
+    });
+    if (!hudGone) throw new Error('challenge still on after home');
+    ok('Challenge-spel toont timer; home → start');
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await page.evaluate(function () { window.__challengeTest.startKid('jasper'); });
+    await page.waitForFunction(function () {
+      var st = window.__challengeTest.getState();
+      return !!(st && st.on && st.phase === 'play' && st.currentId);
+    }, { timeout: 8000 });
+    await page.evaluate(function () {
+      window.__challengeTest.setRemain(0);
+      window.__challengeTest.tick();
+    });
+    await page.waitForFunction(function () {
+      var ov = document.getElementById('overlay-challenge-einde');
+      var st = window.__challengeTest.getState();
+      return (ov && ov.className.indexOf('is-hidden') === -1) || (st && st.phase === 'beloning');
+    }, { timeout: 8000 });
+    var ovOn = await page.evaluate(function () {
+      var ov = document.getElementById('overlay-challenge-einde');
+      return ov && ov.className.indexOf('is-hidden') === -1;
+    });
+    if (ovOn) await tap(page, '#btn-challenge-einde');
+    await expectScreen(page, 'challengebeloning', 'challenge beloning');
+    var beloning = await page.evaluate(function () {
+      var btn = document.getElementById('btn-challenge-reward');
+      var skip = document.getElementById('btn-challenge-skip');
+      var text = document.getElementById('challenge-beloning-text');
+      var hud = document.getElementById('challenge-hud');
+      return {
+        btn: btn ? (btn.textContent || '').trim() : '',
+        text: text ? (text.textContent || '').trim() : '',
+        skip: skip ? (skip.textContent || '').trim() : '',
+        hudHidden: !hud || hud.className.indexOf('is-hidden') !== -1,
+        isToren: window.__challengeTest.rewardIsToren()
+      };
+    });
+    if (beloning.isToren || beloning.btn.indexOf('Kleur') === -1 || beloning.text.indexOf('kleurplaat') === -1) {
+      throw new Error('jasper should get kleurplaat reward: ' + JSON.stringify(beloning));
+    }
+    if (!beloning.hudHidden) throw new Error('timer still visible on beloning');
+    await tap(page, '#btn-challengebeloning-home');
+    await expectScreen(page, 'start', 'beloning home');
+    ok('Challenge beloning (kleurplaat, 5 jaar) home → start');
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await page.evaluate(function () { window.__challengeTest.startKid('jasper'); });
+    await page.waitForFunction(function () {
+      var st = window.__challengeTest.getState();
+      return !!(st && st.on && st.phase === 'play');
+    }, { timeout: 8000 });
+    await page.evaluate(function () { window.__challengeTest.showBeloning(); });
+    await expectScreen(page, 'challengebeloning', 'challenge beloning kleur');
+    await tap(page, '#btn-challenge-reward');
+    await expectScreen(page, 'kleurkies', 'challenge reward kleurplaat');
+    await tap(page, '#btn-kleurkies-home');
+    await expectScreen(page, 'start', 'reward kleurplaat home');
+    ok('Challenge beloning (5 jaar) → kleurplaat, daarna home → start');
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await page.evaluate(function () { window.__challengeTest.startKid('laurens'); });
+    await page.waitForFunction(function () {
+      var st = window.__challengeTest.getState();
+      return !!(st && st.on && st.phase === 'play');
+    }, { timeout: 8000 });
+    await page.evaluate(function () { window.__challengeTest.showBeloning(); });
+    await expectScreen(page, 'challengebeloning', 'challenge beloning 7');
+    var bel7 = await page.evaluate(function () {
+      var btn = document.getElementById('btn-challenge-reward');
+      return {
+        btn: btn ? (btn.textContent || '').trim() : '',
+        isToren: window.__challengeTest.rewardIsToren()
+      };
+    });
+    if (!bel7.isToren || bel7.btn.indexOf('Torens') === -1) throw new Error('laurens should get Torens: ' + JSON.stringify(bel7));
+    await tap(page, '#btn-challenge-reward');
+    await expectScreen(page, 'toren', 'challenge reward toren');
+    await tap(page, '#btn-toren-home');
+    await expectScreen(page, 'start', 'reward toren home');
+    ok('Challenge beloning (7 jaar) → Torens, daarna home → start');
+
+    await fresh(page);
+    await tap(page, '#btn-goto-challenge');
+    await page.evaluate(function () { window.__challengeTest.startKid('mirthe'); });
+    await page.waitForFunction(function () {
+      var st = window.__challengeTest.getState();
+      return !!(st && st.on && st.phase === 'play');
+    }, { timeout: 8000 });
+    await page.evaluate(function () { window.__challengeTest.showBeloning(); });
+    await tap(page, '#btn-challenge-skip');
+    await expectScreen(page, 'start', 'beloning skip');
+    ok('Challenge beloning overslaan → start');
+
 
     console.log('\nALL NAV CHECKS OK (' + results.length + ')');
     await browser.close();

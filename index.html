@@ -9,15 +9,15 @@
   <meta name="apple-mobile-web-app-title" content="Leer &amp; Speel">
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#6EC9F0">
-  <meta name="app-version" content="2026-11-27-77">
+  <meta name="app-version" content="2026-11-29-78">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Leer &amp; Speel</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png?v=2026-11-27-77">
-  <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png?v=2026-11-27-77">
-  <link rel="apple-touch-icon" sizes="76x76" href="apple-touch-icon-76.png?v=2026-11-27-77">
-  <link rel="apple-touch-icon-precomposed" href="apple-touch-icon-152.png?v=2026-11-27-77">
-  <link rel="icon" type="image/png" href="apple-touch-icon-152.png?v=2026-11-27-77">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png?v=2026-11-29-78">
+  <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png?v=2026-11-29-78">
+  <link rel="apple-touch-icon" sizes="76x76" href="apple-touch-icon-76.png?v=2026-11-29-78">
+  <link rel="apple-touch-icon-precomposed" href="apple-touch-icon-152.png?v=2026-11-29-78">
+  <link rel="icon" type="image/png" href="apple-touch-icon-152.png?v=2026-11-29-78">
   <style>
     html, body {
       margin: 0;
@@ -200,7 +200,7 @@
       line-height: 1;
     }
 
-    #screen-start, #screen-home, #screen-play, #screen-picker, #screen-letters, #screen-trace, #screen-names, #screen-nameplay, #screen-puzzles, #screen-puzzlelevel, #screen-puzzle, #screen-vormen, #screen-spiegel, #screen-nateken, #screen-tangram, #screen-waar, #screen-doolhof, #screen-doolhoflevel, #screen-verschillen, #screen-robotlevel, #screen-robot, #screen-memory, #screen-memorylevel, #screen-memoryplay, #screen-weg, #screen-simon, #screen-rij, #screen-cups, #screen-veranderd, #screen-tekenmenu, #screen-kleurkies, #screen-teken, #screen-klinkers, #screen-lijnlevel, #screen-lijn, #screen-geld, #screen-geldlevel, #screen-geldplay, #screen-program, #screen-tijd, #screen-tijdlevel, #screen-tijdplay, #screen-topo, #screen-topolevel, #screen-topopuzzel, #screen-topoplay, #screen-topowaar, #screen-topodrop, #screen-planetenlevel, #screen-planeten, #screen-torenkaarten, #screen-torenlevel, #screen-toren {
+    #screen-start, #screen-home, #screen-play, #screen-picker, #screen-letters, #screen-trace, #screen-names, #screen-nameplay, #screen-puzzles, #screen-puzzlelevel, #screen-puzzle, #screen-vormen, #screen-spiegel, #screen-nateken, #screen-tangram, #screen-waar, #screen-doolhof, #screen-doolhoflevel, #screen-verschillen, #screen-robotlevel, #screen-robot, #screen-memory, #screen-memorylevel, #screen-memoryplay, #screen-weg, #screen-simon, #screen-rij, #screen-cups, #screen-veranderd, #screen-tekenmenu, #screen-kleurkies, #screen-teken, #screen-klinkers, #screen-lijnlevel, #screen-lijn, #screen-geld, #screen-geldlevel, #screen-geldplay, #screen-program, #screen-tijd, #screen-tijdlevel, #screen-tijdplay, #screen-topo, #screen-topolevel, #screen-topopuzzel, #screen-topoplay, #screen-topowaar, #screen-topodrop, #screen-planetenlevel, #screen-planeten, #screen-torenkaarten, #screen-torenlevel, #screen-toren, #screen-challenge, #screen-challengebeloning {
       position: relative;
       z-index: 2;
       width: 100%;
@@ -6047,7 +6047,187 @@
       #topo-waar-prompt { font-size: 26px; margin: 0 0 2px 0; padding: 0 8px 2px; }
     }
 
-  </style>
+  
+    .choice-challenge {
+      background: #FF8A65;
+      -webkit-box-shadow: 0 10px 0 #E64A19, 0 14px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 10px 0 #E64A19, 0 14px 20px rgba(0,0,0,0.15);
+    }
+    .choice-challenge.pressed, .choice-challenge:active {
+      -webkit-box-shadow: 0 2px 0 #E64A19, 0 4px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 0 #E64A19, 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .challenge-glyph { width: 72px; height: 56px; margin: 0 auto 4px auto; }
+    .challenge-glyph svg { width: 72px; height: 56px; display: block; margin: 0 auto; }
+    .challenge-kids {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: stretch;
+      align-items: stretch;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      padding: 16px 20px 24px 20px;
+      width: 100%;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+    .challenge-kid-btn {
+      -webkit-flex: 1 1 0;
+      flex: 1 1 0;
+      max-width: 280px;
+      margin: 0 10px;
+      padding: 28px 16px;
+      border: 0;
+      border-radius: 28px;
+      color: #fff;
+      cursor: pointer;
+      -webkit-box-shadow: 0 10px 0 rgba(0,0,0,0.2), 0 14px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 10px 0 rgba(0,0,0,0.2), 0 14px 20px rgba(0,0,0,0.15);
+    }
+    .challenge-kid-btn.pressed, .challenge-kid-btn:active {
+      -webkit-box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.15);
+      -webkit-transform: translateY(8px);
+      transform: translateY(8px);
+    }
+    .challenge-kid-mirthe { background: #EC407A; }
+    .challenge-kid-jasper { background: #42A5F5; }
+    .challenge-kid-laurens { background: #66BB6A; }
+    .challenge-kid-name {
+      display: block;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .challenge-kid-age {
+      display: block;
+      font-size: 22px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .challenge-prompt {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4E342E;
+      padding: 8px 16px 0 16px;
+    }
+    .challenge-hud {
+      position: fixed;
+      z-index: 80;
+      top: 6px;
+      left: 152px;
+      pointer-events: none;
+      background: #FFF3E0;
+      border: 4px solid #EF6C00;
+      border-radius: 18px;
+      padding: 2px 16px 4px 16px;
+      -webkit-box-shadow: 0 3px 0 #E65100, 0 6px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 3px 0 #E65100, 0 6px 12px rgba(0,0,0,0.2);
+      min-width: 128px;
+      text-align: center;
+    }
+    .challenge-hud.is-hidden { display: none; }
+    .challenge-hud-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #E65100;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .challenge-hud-time {
+      display: block;
+      font-size: 34px;
+      font-weight: 800;
+      color: #BF360C;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .challenge-hud-time.is-soon { color: #C62828; }
+    body.challenge-on .star-badge { visibility: hidden; }
+    .challenge-beloning-body {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 16px;
+    }
+    .challenge-beloning-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #E65100;
+      margin: 0 0 8px 0;
+    }
+    .challenge-beloning-text {
+      font-size: 22px;
+      color: #4E342E;
+      margin: 0 0 24px 0;
+      max-width: 640px;
+    }
+    .challenge-beloning-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+    .challenge-beloning-actions .reward-btn { margin: 8px 10px; min-width: 200px; }
+    .challenge-einde-card {
+      pointer-events: auto;
+      background: #FFF8E1;
+      border-radius: 28px;
+      padding: 28px 32px;
+      text-align: center;
+      -webkit-box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      max-width: 480px;
+    }
+    .challenge-einde-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #E65100;
+      margin-bottom: 8px;
+    }
+    .challenge-einde-text {
+      font-size: 22px;
+      color: #4E342E;
+      margin-bottom: 20px;
+    }
+    @media screen and (max-height: 500px) {
+      .challenge-kid-btn { padding: 16px 10px; margin: 0 6px; border-radius: 20px; }
+      .challenge-kid-name { font-size: 26px; }
+      .challenge-kid-age { font-size: 16px; margin-top: 4px; }
+      .challenge-prompt { font-size: 20px; }
+      .challenge-hud { top: 4px; left: 120px; padding: 0 10px 2px 10px; border-width: 3px; min-width: 100px; }
+      .challenge-hud-time { font-size: 26px; }
+      .challenge-hud-label { font-size: 10px; }
+      .challenge-beloning-title { font-size: 26px; }
+      .challenge-beloning-text { font-size: 16px; margin-bottom: 12px; }
+    }
+    @media screen and (max-width: 800px) {
+      .challenge-kids { padding: 10px; }
+      .challenge-kid-name { font-size: 24px; }
+      .challenge-kid-age { font-size: 14px; }
+    }
+
+</style>
 </head>
 <body>
   <div id="c1" class="cloud"></div>
@@ -6055,7 +6235,7 @@
   <div id="c3" class="cloud"></div>
 
   <div id="app">
-    <div id="screen-start" class="start-10 start-11">
+    <div id="screen-start" class="start-10 start-11 start-12">
       <div class="topbar">
         <div class="topbar-left">
         </div>
@@ -6074,7 +6254,7 @@
         <div class="home-hint" id="home-hint"></div>
       </div>
 
-      <div id="choice-grid" class="choices-11">
+      <div id="choice-grid" class="choices-11 choices-12">
         <button type="button" class="tap choice-btn choice-numbers" id="btn-goto-games" data-act="goto-games">
           <div class="choice-glyph">123</div>
           <div class="choice-label">Getallen</div>
@@ -6124,6 +6304,10 @@
           <div class="choice-glyph toren-glyph" id="icon-toren-start"></div>
           <div class="choice-label">Torens</div>
         </button>
+        <button type="button" class="tap choice-btn choice-challenge" id="btn-goto-challenge" data-act="goto-challenge">
+          <div class="choice-glyph challenge-glyph" id="icon-challenge-start"></div>
+          <div class="choice-label">12 minuten</div>
+        </button>
       </div>
       <div id="player-bar">
         <div class="player-label">Wie speelt?</div>
@@ -6131,6 +6315,68 @@
           <button type="button" class="tap player-btn player-jasper" id="btn-player-jasper" data-act="pick-player" data-name="Jasper">Jasper</button>
           <button type="button" class="tap player-btn player-laurens" id="btn-player-laurens" data-act="pick-player" data-name="Laurens">Laurens</button>
           <button type="button" class="tap player-btn player-mirthe" id="btn-player-mirthe" data-act="pick-player" data-name="Mirthe">Mirthe</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="screen-challenge" class="is-hidden">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="tap icon-btn" id="btn-challenge-back" data-act="back" aria-label="Terug">
+            <span id="challenge-back-icon"></span>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <div class="star-badge">
+            <span class="mini-star" id="challenge-star-icon"></span>
+            <span class="star-count" id="challenge-stars">0</span>
+          </div>
+          <button type="button" class="tap icon-btn" id="btn-challenge-home" data-act="home" aria-label="Naar huis">
+            <span id="challenge-home-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="challenge-prompt">Wie gaat er 12 minuten spelen?</div>
+      <div class="challenge-kids">
+        <button type="button" class="tap challenge-kid-btn challenge-kid-mirthe" id="btn-challenge-mirthe" data-act="challenge-kid" data-kid="mirthe">
+          <span class="challenge-kid-name">Mirthe</span>
+          <span class="challenge-kid-age">3 jaar</span>
+        </button>
+        <button type="button" class="tap challenge-kid-btn challenge-kid-jasper" id="btn-challenge-jasper" data-act="challenge-kid" data-kid="jasper">
+          <span class="challenge-kid-name">Jasper</span>
+          <span class="challenge-kid-age">5 jaar</span>
+        </button>
+        <button type="button" class="tap challenge-kid-btn challenge-kid-laurens" id="btn-challenge-laurens" data-act="challenge-kid" data-kid="laurens">
+          <span class="challenge-kid-name">Laurens</span>
+          <span class="challenge-kid-age">7 jaar</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="screen-challengebeloning" class="is-hidden">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="tap icon-btn" id="btn-challengebeloning-back" data-act="back" aria-label="Terug">
+            <span id="challengebeloning-back-icon"></span>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <div class="star-badge">
+            <span class="mini-star" id="challengebeloning-star-icon"></span>
+            <span class="star-count" id="challengebeloning-stars">0</span>
+          </div>
+          <button type="button" class="tap icon-btn" id="btn-challengebeloning-home" data-act="home" aria-label="Naar huis">
+            <span id="challengebeloning-home-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="challenge-beloning-body">
+        <div class="challenge-beloning-title">Tijd is om!</div>
+        <div class="challenge-beloning-text" id="challenge-beloning-text">Wat heb je goed volgehouden. Als beloning mag je een kleurplaat kleuren.</div>
+        <div class="challenge-beloning-actions">
+          <button type="button" class="tap reward-btn" id="btn-challenge-reward" data-act="challenge-reward">Kleur een plaat</button>
+          <button type="button" class="tap reward-btn" id="btn-challenge-skip" data-act="challenge-skip">Naar huis</button>
         </div>
       </div>
     </div>
@@ -7953,6 +8199,19 @@
         <button type="button" class="tap reward-btn" id="btn-toren-opnieuw" data-act="toren-opnieuw">Nog eens</button>
         <button type="button" class="tap reward-btn" id="btn-toren-naar-kaarten" data-act="toren-naar-kaarten">Naar kaarten</button>
       </div>
+    </div>
+  </div>
+
+  <div id="challenge-hud" class="challenge-hud is-hidden" aria-hidden="true">
+    <span class="challenge-hud-label">Tijd</span>
+    <span class="challenge-hud-time" id="challenge-hud-time">12:00</span>
+  </div>
+
+  <div id="overlay-challenge-einde" class="overlay is-hidden">
+    <div class="reward-card challenge-einde-card">
+      <div class="challenge-einde-title">Tijd is om!</div>
+      <div class="challenge-einde-text">Wat heb je goed volgehouden.</div>
+      <button type="button" class="tap reward-btn" id="btn-challenge-einde" data-act="challenge-einde">Verder</button>
     </div>
   </div>
 
@@ -10820,7 +11079,7 @@
   /* ---------- UI ---------- */
   function updateStarsUI() {
     var i, row, html, filled, el, rows;
-    fillCounts(['start-stars', 'games-stars', 'play-stars', 'picker-stars', 'letters-stars', 'trace-stars', 'names-stars', 'nameplay-stars', 'puzzles-stars', 'puzzlelevel-stars', 'puzzle-stars', 'vormen-stars', 'spiegel-stars', 'nateken-stars', 'tangram-stars', 'waar-stars', 'doolhof-stars', 'vers-stars', 'robot-stars', 'robotlevel-stars', 'memory-stars', 'memorylevel-stars', 'memoryplay-stars', 'weg-stars', 'simon-stars', 'rij-stars', 'cups-stars', 'veranderd-stars', 'klinkers-stars', 'lijnlevel-stars', 'lijn-stars', 'doolhoflevel-stars', 'geld-stars', 'geldlevel-stars', 'geldplay-stars', 'program-stars', 'tijd-stars', 'tijdlevel-stars', 'tijdplay-stars', 'topo-stars', 'topolevel-stars', 'topopuzzel-stars', 'topoplay-stars', 'topowaar-stars', 'topodrop-stars', 'planetenlevel-stars', 'planeten-stars', 'torenkaarten-stars', 'torenlevel-stars', 'toren-stars'], String(state.stars));
+    fillCounts(['start-stars', 'games-stars', 'play-stars', 'picker-stars', 'letters-stars', 'trace-stars', 'names-stars', 'nameplay-stars', 'puzzles-stars', 'puzzlelevel-stars', 'puzzle-stars', 'vormen-stars', 'spiegel-stars', 'nateken-stars', 'tangram-stars', 'waar-stars', 'doolhof-stars', 'vers-stars', 'robot-stars', 'robotlevel-stars', 'memory-stars', 'memorylevel-stars', 'memoryplay-stars', 'weg-stars', 'simon-stars', 'rij-stars', 'cups-stars', 'veranderd-stars', 'klinkers-stars', 'lijnlevel-stars', 'lijn-stars', 'doolhoflevel-stars', 'geld-stars', 'geldlevel-stars', 'geldplay-stars', 'program-stars', 'tijd-stars', 'tijdlevel-stars', 'tijdplay-stars', 'topo-stars', 'topolevel-stars', 'topopuzzel-stars', 'topoplay-stars', 'topowaar-stars', 'topodrop-stars', 'planetenlevel-stars', 'planeten-stars', 'torenkaarten-stars', 'torenlevel-stars', 'toren-stars', 'challenge-stars', 'challengebeloning-stars'], String(state.stars));
     filled = state.towardsReward;
     if (filled > 5) filled = 5;
     html = '';
@@ -10853,7 +11112,7 @@
   function showScreen(name) {
     var ids, i, el;
     state.screen = name;
-    ids = ['start', 'home', 'picker', 'play', 'letters', 'trace', 'names', 'nameplay', 'puzzles', 'puzzlelevel', 'puzzle', 'vormen', 'spiegel', 'nateken', 'tangram', 'waar', 'doolhof', 'doolhoflevel', 'verschillen', 'robotlevel', 'robot', 'memory', 'memorylevel', 'memoryplay', 'weg', 'simon', 'rij', 'cups', 'veranderd', 'tekenmenu', 'kleurkies', 'teken', 'klinkers', 'lijnlevel', 'lijn', 'geld', 'geldlevel', 'geldplay', 'program', 'tijd', 'tijdlevel', 'tijdplay', 'topo', 'topolevel', 'topopuzzel', 'topoplay', 'topowaar', 'topodrop', 'planetenlevel', 'planeten', 'torenkaarten', 'torenlevel', 'toren'];
+    ids = ['start', 'home', 'picker', 'play', 'letters', 'trace', 'names', 'nameplay', 'puzzles', 'puzzlelevel', 'puzzle', 'vormen', 'spiegel', 'nateken', 'tangram', 'waar', 'doolhof', 'doolhoflevel', 'verschillen', 'robotlevel', 'robot', 'memory', 'memorylevel', 'memoryplay', 'weg', 'simon', 'rij', 'cups', 'veranderd', 'tekenmenu', 'kleurkies', 'teken', 'klinkers', 'lijnlevel', 'lijn', 'geld', 'geldlevel', 'geldplay', 'program', 'tijd', 'tijdlevel', 'tijdplay', 'topo', 'topolevel', 'topopuzzel', 'topoplay', 'topowaar', 'topodrop', 'planetenlevel', 'planeten', 'torenkaarten', 'torenlevel', 'toren', 'challenge', 'challengebeloning'];
     for (i = 0; i < ids.length; i++) {
       el = $('screen-' + ids[i]);
       if (el) el.className = (name === ids[i]) ? '' : 'is-hidden';
@@ -27341,6 +27600,16 @@
         '<rect x="32" y="30" width="8" height="8" fill="#FFF8E1"/>' +
         '</svg>';
     }
+    if ($('icon-challenge-start')) {
+      $('icon-challenge-start').innerHTML =
+        '<svg viewBox="0 0 72 56" width="72" height="56" aria-hidden="true">' +
+        '<rect width="72" height="56" rx="10" fill="#FFE0B2"/>' +
+        '<circle cx="36" cy="30" r="18" fill="#FFF8E1" stroke="#E65100" stroke-width="3"/>' +
+        '<circle cx="36" cy="30" r="2.5" fill="#E65100"/>' +
+        '<path d="M36 16 L36 30 L46 36" fill="none" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>' +
+        '<rect x="33" y="8" width="6" height="8" rx="2" fill="#EF6C00"/>' +
+        '</svg>';
+    }
     if ($('icon-topo-puzzel')) {
       $('icon-topo-puzzel').innerHTML = topoMiniIconSvg(72, 56);
     }
@@ -27489,6 +27758,12 @@
     elSet('torenkaarten-home-icon', homeIconHtml());
     elSet('torenlevel-home-icon', homeIconHtml());
     elSet('toren-home-icon', homeIconHtml());
+    elSet('challenge-home-icon', homeIconHtml());
+    elSet('challengebeloning-home-icon', homeIconHtml());
+    elSet('challenge-back-icon', backIconHtml());
+    elSet('challengebeloning-back-icon', backIconHtml());
+    elSet('challenge-star-icon', starSvg('#FFD54F', '#F9A825'));
+    elSet('challengebeloning-star-icon', starSvg('#FFD54F', '#F9A825'));
     elSet('play-back-icon', backIconHtml());
     elSet('picker-back-icon', backIconHtml());
     elSet('trace-back-icon', backIconHtml());
@@ -27741,9 +28016,541 @@
     }
   }
 
+  /* ---------- 12 minuten challenge ---------- */
+  var CHALLENGE_MS = 12 * 60 * 1000;
+  var CHALLENGE_MENU_SCREENS = {
+    start: 1, home: 1, picker: 1, letters: 1, names: 1, puzzles: 1, puzzlelevel: 1,
+    doolhoflevel: 1, program: 1, robotlevel: 1, memory: 1, memorylevel: 1,
+    tekenmenu: 1, kleurkies: 1, geld: 1, geldlevel: 1, tijd: 1, tijdlevel: 1,
+    topo: 1, topolevel: 1, planetenlevel: 1, torenkaarten: 1, torenlevel: 1
+  };
+  var CHALLENGE_KIDS = [
+    { id: 'mirthe', name: 'Mirthe', age: 3 },
+    { id: 'jasper', name: 'Jasper', age: 5 },
+    { id: 'laurens', name: 'Laurens', age: 7 }
+  ];
+  var challengeState = {
+    on: false,
+    phase: '',
+    kid: null,
+    endsAt: 0,
+    remainMs: CHALLENGE_MS,
+    timerId: null,
+    timeUp: false,
+    leaving: false,
+    switching: false,
+    used: [],
+    currentId: '',
+    hooked: false
+  };
+
+  var CHALLENGE_CATALOG = [
+    { id: 'count', name: 'Tellen', ages: [3, 5], start: function () { startLevel('count'); } },
+    { id: 'plus5', name: 'Plus 5', ages: [5], start: function () { startLevel('plus5'); } },
+    { id: 'plus10', name: 'Plus 10', ages: [5, 7], start: function () { startLevel('plus10'); } },
+    { id: 'plus30', name: 'Plus tot 30', ages: [7], start: function () { startLevel('plus30'); } },
+    { id: 'minus', name: 'Min', ages: [5, 7], start: function () { startLevel('minus'); } },
+    { id: 'minus30', name: 'Min tot 30', ages: [7], start: function () { startLevel('minus30'); } },
+    { id: 'tables', name: 'Tafels', ages: [7], start: function () { state.tableN = 5; startLevel('tables'); } },
+    { id: 'lijn10', name: 'Getallenlijn tot 10', ages: [3, 5], start: function () { startLijn(10, true); } },
+    { id: 'lijn20', name: 'Getallenlijn tot 20', ages: [5, 7], start: function () { startLijn(20, true); } },
+    { id: 'lijn100', name: 'Getallenlijn tot 100', ages: [7], start: function () { startLijn(100, true); } },
+    { id: 'letter-zoeken', name: 'Letter zoeken', ages: [3, 5, 7], start: function () { startLetterMode('zoeken'); } },
+    { id: 'letter-begint', name: 'Begint met', ages: [3, 5, 7], start: function () { startLetterMode('begint'); } },
+    { id: 'letter-trace', name: 'Letters tekenen', ages: [3, 5], start: function () { startLetterMode('trace'); } },
+    { id: 'klinkers', name: 'Klinkers', ages: [3, 5, 7], start: function () { startKlinkers(true); } },
+    { id: 'mijn-naam', name: 'Mijn naam', ages: [3, 5], start: function () {
+      startName((challengeState.kid && challengeState.kid.name) || state.playerName || 'Mirthe');
+    } },
+    { id: 'puzzel4', name: 'Schuifpuzzel 4 stukken', ages: [3, 5], start: function () { startPuzzle(4, true); } },
+    { id: 'puzzel9', name: 'Schuifpuzzel 9 stukken', ages: [5, 7], start: function () { startPuzzle(9, true); } },
+    { id: 'vormen', name: 'Vormen passen', ages: [3, 5, 7], start: function () { startVormen(true); } },
+    { id: 'spiegel', name: 'Spiegelen', ages: [3, 5, 7], start: function () { startSpiegel(true); } },
+    { id: 'nateken', name: 'Natekenen', ages: [3, 5, 7], start: function () { startNateken(true); } },
+    { id: 'tangram', name: 'Tangram', ages: [5, 7], start: function () { startTangram(true); } },
+    { id: 'waar-beer', name: 'Wat hoort waar?', ages: [3, 5], start: function () { startWaar(true); } },
+    { id: 'doolhof5', name: 'Doolhofje klein', ages: [3, 5], start: function () { startDoolhof(5, true); } },
+    { id: 'doolhof7', name: 'Doolhofje middel', ages: [5, 7], start: function () { startDoolhof(7, true); } },
+    { id: 'doolhof9', name: 'Doolhofje groot', ages: [7], start: function () { startDoolhof(9, true); } },
+    { id: 'verschillen', name: 'Zoek de verschillen', ages: [5, 7], start: function () { startVers(true); } },
+    { id: 'robot-easy', name: 'De robot', ages: [5, 7], start: function () { startProgramPlay('robot', 'easy', true); } },
+    { id: 'herhaal-easy', name: 'Herhalen', ages: [5, 7], start: function () { startProgramPlay('herhaal', 'easy', true); } },
+    { id: 'volg-easy', name: 'Volg de code', ages: [5, 7], start: function () { startProgramPlay('volg', 'easy', true); } },
+    { id: 'fout-easy', name: 'Zoek de fout', ages: [7], start: function () { startProgramPlay('fout', 'easy', true); } },
+    { id: 'robot-hard', name: 'De robot moeilijk', ages: [7], start: function () { startProgramPlay('robot', 'hard', true); } },
+    { id: 'memory6', name: 'Memory 6 kaartjes', ages: [3, 5], start: function () { startMemory(6, true); } },
+    { id: 'memory12', name: 'Memory 12 kaartjes', ages: [5, 7], start: function () { startMemory(12, true); } },
+    { id: 'memory16', name: 'Memory 16 kaartjes', ages: [7], start: function () { startMemory(16, true); } },
+    { id: 'weg', name: 'Wat is er weg?', ages: [3, 5, 7], start: function () { startWeg(true); } },
+    { id: 'simon', name: 'Simon zegt', ages: [3, 5, 7], start: function () { startSimon(true); } },
+    { id: 'rij', name: 'Onthoud de rij', ages: [5, 7], start: function () { startRij(true); } },
+    { id: 'cups', name: 'Waar zat het?', ages: [3, 5, 7], start: function () { startCups(true); } },
+    { id: 'veranderd', name: 'Wat is er veranderd?', ages: [5, 7], start: function () { startVeranderd(true); } },
+    { id: 'kleurplaat', name: 'Kleurplaten', ages: [3, 5], start: function () {
+      var page = (typeof TEKEN_PAGES !== 'undefined' && TEKEN_PAGES[0]) ? TEKEN_PAGES[0].id : 'dino';
+      startTekenPage(page);
+    } },
+    { id: 'geld-pot', name: 'Spaarpot', ages: [3, 5], start: function () { startGeld('pot', 10, true); } },
+    { id: 'geld-winkel', name: 'Winkeltje', ages: [5, 7], start: function () { startGeld('winkel', 10, true); } },
+    { id: 'geld-brief', name: 'Winkel met briefjes', ages: [7], start: function () { startGeld('brief', 50, true); } },
+    { id: 'klok-hele', name: 'Klok kijken hele uren', ages: [5, 7], start: function () { startKlok('hele', true); } },
+    { id: 'klok-halve', name: 'Klok kijken halve uren', ages: [7], start: function () { startKlok('halve', true); } },
+    { id: 'klok-kwart', name: 'Klok kijken kwartieren', ages: [7], start: function () { startKlok('kwart', true); } },
+    { id: 'zet-hele', name: 'Zet de klok', ages: [5, 7], start: function () { startZet('hele', true); } },
+    { id: 'digi', name: 'Analoog en digitaal', ages: [5, 7], start: function () { startDigi('helehalve', true); } },
+    { id: 'lang-easy', name: 'Hoe lang is…?', ages: [5, 7], start: function () { startLang('easy', true); } },
+    { id: 'dagen', name: 'Dagen en maanden', ages: [5, 7], start: function () { startDagen('week', true); } },
+    { id: 'maanddagen', name: 'Hoeveel dagen heeft…?', ages: [7], start: function () { startMaanddagen('quiz', true); } },
+    { id: 'seizoen', name: 'Seizoenen', ages: [3, 5, 7], start: function () { startSeizoen('vragen', true); } },
+    { id: 'topo-puzzel-easy', name: 'Europa puzzel makkelijk', ages: [5], start: function () { topoState.game = 'puzzel'; startTopoPuzzel('easy', true); } },
+    { id: 'topo-puzzel-hard', name: 'Europa puzzel moeilijk', ages: [7], start: function () { topoState.game = 'puzzel'; startTopoPuzzel('hard', true); } },
+    { id: 'topo-vlag-easy', name: 'Vlaggen makkelijk', ages: [5, 7], start: function () { topoState.game = 'vlag'; startTopoVlag('easy', true); } },
+    { id: 'topo-vlag-hard', name: 'Vlaggen moeilijk', ages: [7], start: function () { topoState.game = 'vlag'; startTopoVlag('hard', true); } },
+    { id: 'topo-continent', name: 'Continenten puzzel', ages: [5, 7], start: function () { topoState.game = 'continent'; startTopoPuzzel('hard', true); } },
+    { id: 'topo-waar-easy', name: 'Waar ligt makkelijk', ages: [5], start: function () { startTopoWaar('easy', true, 'waar'); } },
+    { id: 'topo-waar-hard', name: 'Waar ligt moeilijk', ages: [7], start: function () { startTopoWaar('hard', true, 'waar'); } },
+    { id: 'topo-ocean', name: 'Oceanen', ages: [7], start: function () { startTopoWaar('hard', true, 'ocean'); } },
+    { id: 'topo-zee', name: 'Zeeën rond Europa', ages: [7], start: function () { startTopoWaar('hard', true, 'zee'); } },
+    { id: 'topo-fries', name: 'Steden in Friesland', ages: [7], start: function () { startTopoDrop('fries', true); } },
+    { id: 'topo-provpuzzel', name: 'Provincies puzzel', ages: [5, 7], start: function () { topoState.game = 'provpuzzel'; startTopoPuzzel('hard', true); } },
+    { id: 'topo-provwaar', name: 'Waar ligt de provincie?', ages: [5, 7], start: function () { startTopoWaar('hard', true, 'provwaar'); } },
+    { id: 'topo-hoofdstad', name: 'Hoofdsteden', ages: [7], start: function () { startTopoDrop('hoofdstad', true); } },
+    { id: 'planeten-easy', name: 'Planeten makkelijk', ages: [7], start: function () { startPlaneten('easy', true); } },
+    { id: 'planeten-normal', name: 'Planeten gewoon', ages: [7], start: function () { startPlaneten('normal', true); } }
+  ];
+
+  function challengeNow() {
+    return Date.now ? Date.now() : new Date().getTime();
+  }
+
+  function challengeGamesForAge(age) {
+    var i, out;
+    out = [];
+    for (i = 0; i < CHALLENGE_CATALOG.length; i++) {
+      if (challengeHasAge(CHALLENGE_CATALOG[i], age)) out.push(CHALLENGE_CATALOG[i]);
+    }
+    return out;
+  }
+
+  function challengeHasAge(item, age) {
+    var i;
+    if (!item || !item.ages) return false;
+    for (i = 0; i < item.ages.length; i++) {
+      if (item.ages[i] === age) return true;
+    }
+    return false;
+  }
+
+  function challengeKidById(id) {
+    var i;
+    for (i = 0; i < CHALLENGE_KIDS.length; i++) {
+      if (CHALLENGE_KIDS[i].id === id) return CHALLENGE_KIDS[i];
+    }
+    return null;
+  }
+
+  function challengeFormat(ms) {
+    var s, m;
+    if (ms < 0) ms = 0;
+    s = Math.floor(ms / 1000);
+    m = Math.floor(s / 60);
+    s = s % 60;
+    return String(m) + ':' + (s < 10 ? '0' : '') + String(s);
+  }
+
+  function challengeRemain() {
+    var left;
+    if (!challengeState.on || !challengeState.endsAt) return challengeState.remainMs || 0;
+    left = challengeState.endsAt - challengeNow();
+    if (left < 0) left = 0;
+    challengeState.remainMs = left;
+    return left;
+  }
+
+  function challengeShowHud(vis) {
+    var el, b, cls;
+    el = $('challenge-hud');
+    if (el) el.className = vis ? 'challenge-hud' : 'challenge-hud is-hidden';
+    b = document.body;
+    if (!b) return;
+    cls = ' ' + (b.className || '') + ' ';
+    if (vis) {
+      if (cls.indexOf(' challenge-on ') === -1) {
+        b.className = ((b.className || '') + ' challenge-on').replace(/^\s+/, '');
+      }
+    } else {
+      b.className = cls.replace(' challenge-on ', ' ').replace(/^\s+|\s+$/g, '');
+    }
+  }
+
+  function challengePaintHud() {
+    var el, left;
+    el = $('challenge-hud-time');
+    if (!el) return;
+    left = challengeRemain();
+    el.innerHTML = challengeFormat(left);
+    if (left <= 30000) el.className = 'challenge-hud-time is-soon';
+    else el.className = 'challenge-hud-time';
+  }
+
+  function challengeStopTimer() {
+    if (challengeState.timerId) {
+      window.clearInterval(challengeState.timerId);
+      challengeState.timerId = null;
+    }
+  }
+
+  function challengeTick() {
+    var left, ov;
+    if (!challengeState.on || challengeState.phase !== 'play') return;
+    left = challengeRemain();
+    challengePaintHud();
+    if (left <= 0 && !challengeState.timeUp) {
+      challengeState.timeUp = true;
+      challengePaintHud();
+      if (state.locked) return;
+      ov = $('overlay-challenge-einde');
+      if (ov) ov.className = 'overlay';
+      beginQuestionVoice();
+      speak('challenge-tijd-is-om');
+    }
+  }
+
+  function challengeStartTimer() {
+    challengeStopTimer();
+    challengeState.timerId = window.setInterval(challengeTick, 250);
+    challengeTick();
+  }
+
+  function challengeStop() {
+    challengeStopTimer();
+    challengeShowHud(false);
+    challengeHideEinde();
+    challengeState.on = false;
+    challengeState.phase = '';
+    challengeState.timeUp = false;
+    challengeState.switching = false;
+    challengeState.currentId = '';
+  }
+
+  function challengeHideEinde() {
+    var ov = $('overlay-challenge-einde');
+    if (ov) ov.className = 'overlay is-hidden';
+  }
+
+  function challengeIsOn() {
+    return !!challengeState.on;
+  }
+
+  function challengePickGame() {
+    var age, pool, fresh, i, item, pick;
+    age = challengeState.kid ? challengeState.kid.age : 5;
+    pool = challengeGamesForAge(age);
+    fresh = [];
+    for (i = 0; i < pool.length; i++) {
+      item = pool[i];
+      if (challengeState.used.indexOf(item.id) === -1) fresh.push(item);
+    }
+    if (!fresh.length) {
+      challengeState.used = [];
+      fresh = pool.slice(0);
+    }
+    if (fresh.length > 1 && challengeState.currentId) {
+      pick = [];
+      for (i = 0; i < fresh.length; i++) {
+        if (fresh[i].id !== challengeState.currentId) pick.push(fresh[i]);
+      }
+      if (pick.length) fresh = pick;
+    }
+    if (!fresh.length) return null;
+    return fresh[Math.floor(Math.random() * fresh.length)];
+  }
+
+  function challengeNextGame() {
+    var item;
+    if (!challengeState.on) return;
+    if (challengeState.timeUp) {
+      challengeShowBeloning();
+      return;
+    }
+    item = challengePickGame();
+    if (!item) {
+      challengeShowBeloning();
+      return;
+    }
+    challengeState.switching = true;
+    challengeState.currentId = item.id;
+    challengeState.used.push(item.id);
+    challengeHideEinde();
+    try {
+      item.start();
+    } finally {
+      challengeState.switching = false;
+      challengeShowHud(true);
+      challengePaintHud();
+    }
+  }
+
+  function showChallengePicker() {
+    challengeStop();
+    hideReward();
+    showScreen('challenge');
+    updateStarsUI();
+    beginQuestionVoice();
+    speak('challenge-kies');
+  }
+
+  function challengeStartKid(id) {
+    var kid;
+    kid = challengeKidById(id);
+    if (!kid) return;
+    setPlayer(kid.name);
+    challengeState.on = true;
+    challengeState.phase = 'play';
+    challengeState.kid = kid;
+    challengeState.timeUp = false;
+    challengeState.leaving = false;
+    challengeState.switching = false;
+    challengeState.used = [];
+    challengeState.currentId = '';
+    challengeState.remainMs = CHALLENGE_MS;
+    challengeState.endsAt = challengeNow() + CHALLENGE_MS;
+    beginQuestionVoice();
+    speak('challenge-start-' + kid.id);
+    challengeStartTimer();
+    challengeShowHud(true);
+    challengePaintHud();
+    challengeNextGame();
+  }
+
+  function challengeRewardIsToren() {
+    return !!(challengeState.kid && challengeState.kid.age === 7);
+  }
+
+  function challengeFillBeloning() {
+    var textEl, btn, toren;
+    toren = challengeRewardIsToren();
+    textEl = $('challenge-beloning-text');
+    btn = $('btn-challenge-reward');
+    if (textEl) {
+      textEl.innerHTML = toren
+        ? 'Wat heb je goed volgehouden. Als beloning mag je een potje Torenverdediging spelen.'
+        : 'Wat heb je goed volgehouden. Als beloning mag je een kleurplaat kleuren.';
+    }
+    if (btn) btn.innerHTML = toren ? 'Speel Torens' : 'Kleur een plaat';
+  }
+
+  function challengeShowBeloning() {
+    var clip;
+    challengeStopTimer();
+    challengeState.timeUp = true;
+    challengeState.phase = 'beloning';
+    challengeState.switching = false;
+    challengeHideEinde();
+    challengeShowHud(false);
+    leavePlay();
+    hideReward();
+    challengeFillBeloning();
+    showScreen('challengebeloning');
+    updateStarsUI();
+    beginQuestionVoice();
+    speak('challenge-tijd-is-om');
+    clip = challengeRewardIsToren() ? 'challenge-beloning' : 'challenge-beloning-kleur';
+    window.setTimeout(function () {
+      if (challengeState.phase === 'beloning') speak(clip);
+    }, 2600);
+  }
+
+  function challengeStartTorenReward() {
+    challengeHideEinde();
+    challengeShowHud(false);
+    challengeState.phase = 'toren';
+    challengeState.on = true;
+    challengeState.switching = true;
+    beginQuestionVoice();
+    speak('challenge-beloning');
+    try {
+      startToren('easy', true, 'gras');
+    } finally {
+      challengeState.switching = false;
+    }
+  }
+
+  function challengeStartKleurReward() {
+    challengeHideEinde();
+    challengeShowHud(false);
+    challengeState.phase = 'teken';
+    challengeState.on = true;
+    challengeState.switching = true;
+    beginQuestionVoice();
+    speak('challenge-beloning-kleur');
+    try {
+      if (typeof showKleurKies === 'function') showKleurKies();
+      else if (typeof TEKEN_PAGES !== 'undefined' && TEKEN_PAGES[0]) startTekenPage(TEKEN_PAGES[0].id);
+    } finally {
+      challengeState.switching = false;
+    }
+  }
+
+  function challengeStartReward() {
+    if (challengeRewardIsToren()) challengeStartTorenReward();
+    else challengeStartKleurReward();
+  }
+
+  function challengeExitHome() {
+    challengeState.leaving = true;
+    challengeStop();
+    goToStart();
+  }
+
+  function challengeOnMenuScreen(name) {
+    if (!challengeState.on || challengeState.switching || challengeState.leaving) return false;
+    if (challengeState.phase === 'play') {
+      if (challengeState.timeUp) {
+        challengeShowBeloning();
+        return true;
+      }
+      challengeNextGame();
+      return true;
+    }
+    if (challengeState.phase === 'toren') {
+      if (name === 'start' || name === 'torenkaarten' || name === 'torenlevel') {
+        challengeStop();
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function challengeHookOnce() {
+    var origShow, origPraise, origAct;
+    if (challengeState.hooked) return;
+    challengeState.hooked = true;
+    origShow = showScreen;
+    showScreen = function (name) {
+      if (challengeState.on && !challengeState.switching && !challengeState.leaving &&
+          challengeState.phase === 'play' && CHALLENGE_MENU_SCREENS[name]) {
+        if (challengeOnMenuScreen(name)) return;
+      }
+      if (challengeState.on && challengeState.phase === 'toren' &&
+          (name === 'torenkaarten' || name === 'torenlevel' || name === 'start') &&
+          !challengeState.switching) {
+        challengeStop();
+        origShow('start');
+        updateStarsUI();
+        return;
+      }
+      if (challengeState.on && challengeState.phase === 'teken' &&
+          (name === 'tekenmenu' || name === 'start') &&
+          !challengeState.switching) {
+        challengeStop();
+        origShow('start');
+        updateStarsUI();
+        return;
+      }
+      origShow(name);
+      if (challengeState.on && challengeState.phase === 'play') {
+        challengeShowHud(true);
+        challengePaintHud();
+      } else if (!challengeState.on || challengeState.phase !== 'play') {
+        if (name === 'start' || name === 'challenge' || name === 'challengebeloning') challengeShowHud(false);
+      }
+    };
+    origPraise = deliverPraise;
+    deliverPraise = function (cb) {
+      origPraise(function () {
+        if (challengeState.on && challengeState.phase === 'play' && challengeState.timeUp) {
+          challengeShowBeloning();
+          return;
+        }
+        if (cb) cb();
+      });
+    };
+    origAct = handleAct;
+    handleAct = function (el) {
+      var act, kid;
+      act = el.getAttribute('data-act');
+      if (act === 'goto-challenge') {
+        showChallengePicker();
+        return;
+      }
+      if (act === 'challenge-kid') {
+        kid = el.getAttribute('data-kid');
+        challengeStartKid(kid);
+        return;
+      }
+      if (act === 'challenge-reward' || act === 'challenge-toren' || act === 'challenge-kleur') {
+        challengeStartReward();
+        return;
+      }
+      if (act === 'challenge-home' || act === 'challenge-skip') {
+        challengeExitHome();
+        return;
+      }
+      if (act === 'challenge-einde') {
+        challengeShowBeloning();
+        return;
+      }
+      if (challengeState.on && act === 'home') {
+        if (challengeState.phase === 'play' || challengeState.phase === 'beloning' ||
+            challengeState.phase === 'toren' || challengeState.phase === 'teken' ||
+            state.screen === 'challenge') {
+          challengeExitHome();
+          return;
+        }
+      }
+      if (challengeState.on && act === 'back') {
+        if (challengeState.phase === 'play' || challengeState.phase === 'beloning' ||
+            challengeState.phase === 'toren' || state.screen === 'challenge') {
+          challengeExitHome();
+          return;
+        }
+        if (challengeState.phase === 'teken' && (state.screen === 'kleurkies' || state.screen === 'challengebeloning')) {
+          challengeExitHome();
+          return;
+        }
+      }
+      if (state.screen === 'challenge' && (act === 'home' || act === 'back')) {
+        goToStart();
+        return;
+      }
+      origAct(el);
+    };
+  }
+
+  function challengeSetRemain(ms) {
+    if (ms < 0) ms = 0;
+    challengeState.remainMs = ms;
+    challengeState.endsAt = challengeNow() + ms;
+    challengeTick();
+  }
+
+  window.__challengeTest = {
+    catalog: CHALLENGE_CATALOG,
+    kids: CHALLENGE_KIDS,
+    durationMs: CHALLENGE_MS,
+    gamesForAge: challengeGamesForAge,
+    showPicker: showChallengePicker,
+    startKid: challengeStartKid,
+    nextGame: challengeNextGame,
+    showBeloning: challengeShowBeloning,
+    startTorenReward: challengeStartTorenReward,
+    startKleurReward: challengeStartKleurReward,
+    startReward: challengeStartReward,
+    rewardIsToren: challengeRewardIsToren,
+    stop: challengeStop,
+    exitHome: challengeExitHome,
+    setRemain: challengeSetRemain,
+    tick: challengeTick,
+    format: challengeFormat,
+    getState: function () { return challengeState; }
+  };
+
+
   function ready() {
     loadState();
     decorateStatic();
+    challengeHookOnce();
     updatePlayerUI();
     updateLetterSetUI();
     updateStarsUI();
